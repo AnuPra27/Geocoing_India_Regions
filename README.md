@@ -170,48 +170,22 @@ MyGeotagAPI/
 ├── geocoding_input_working4.xlsx   # ignored by git
 ├── geocoding_input_working5.xlsx   # ignored by git
 │
-├── outputs_lenish/                 # ignored by git
-├── outputs_anurag/                 # ignored by git
+├── outputs_worker1/                 # ignored by git
+├── outputs_worker2/                 # ignored by git
 └── .venv/                          # ignored by git
 ```
 
 ## Setup
 
-Create and activate virtual environment:
-
-```cmd
-cd C:\Users\Anura\MyGeotagAPI
-
-python -m venv .venv
-
-.venv\Scripts\activate.bat
-
-python -m pip install --upgrade pip
-
-python -m pip install -r requirements.txt
-```
-
-## API key setup
-
-Do not hardcode API keys in Python files.
-
-Set API keys in CMD.
-
-For Lenish / API Key 1:
-
 ```cmd
 set GOOGLE_GEOCODING_API_KEY_1=YOUR_API_KEY_1
 ```
-
-For Anurag / API Key 2:
 
 ```cmd
 set GOOGLE_GEOCODING_API_KEY_2=YOUR_API_KEY_2
 ```
 
 ## Running the single consolidated script
-
-### Run Lenish allocation
 
 Processes:
 
@@ -220,10 +194,8 @@ Processes:
 - `geocoding_input_working5.xlsx`
 
 ```cmd
-python geocode_batch_runner.py --worker lenish
+python geocode_batch_runner.py --worker worker1
 ```
-
-### Run Anurag allocation
 
 Processes:
 
@@ -231,7 +203,7 @@ Processes:
 - `geocoding_input_working4.xlsx`
 
 ```cmd
-python geocode_batch_runner.py --worker anurag
+python geocode_batch_runner.py --worker worker2
 ```
 
 ### Run one specific file only
@@ -250,21 +222,6 @@ The script saves:
 - Partial Excel if stopped using Ctrl+C
 
 This means a restart resumes from the saved cache instead of starting from zero.
-
-## Output
-
-Each input file creates:
-
-```text
-outputs_lenish/<input_file_name>_geocoded_output.xlsx
-outputs_lenish/<input_file_name>_geocoding_cache.json
-```
-
-or:
-
-```text
-outputs_anurag/<input_file_name>_geocoded_output.xlsx
-outputs_anurag/<input_file_name>_geocoding_cache.json
 ```
 
 ## Final business impact
