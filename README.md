@@ -209,7 +209,7 @@ python geocode_batch_runner.py --worker worker2
 ### Run one specific file only
 
 ```cmd
-python geocode_batch_runner.py --file geocoding_input_working1.xlsx --api-key-env GOOGLE_GEOCODING_API_KEY_1 --output-dir outputs_lenish
+python geocode_batch_runner.py --file geocoding_input_working1.xlsx --api-key-env GOOGLE_GEOCODING_API_KEY_1 --output-dir outputs_worker1
 ```
 
 ## Safety behavior
