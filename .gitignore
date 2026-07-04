@@ -1,0 +1,59 @@
+# ============================================================
+# Geocoding / Lat-Long Project Git Ignore
+# Purpose: prevent uploading client data, outputs, API secrets,
+# local environments, cache files, and old one-off scripts.
+# ============================================================
+
+# ---- Excel / CSV input and output files: client data ----
+*.xlsx
+*.xls
+*.xlsm
+*.csv
+
+# ---- Generated output folders and checkpoint/cache files ----
+outputs/
+outputs_*/
+geocoding_output*/
+*_geocoded_output.xlsx
+*_geocoding_cache.json
+*_geocoding_cache.tmp
+*.tmp
+*.bak
+
+# ---- Local API secrets / environment files ----
+.env
+*.env
+.env.*
+secrets/
+credentials/
+apikey*
+api_key*
+*.key
+
+# ---- Original one-off Python scripts: do not commit old/hardcoded versions ----
+geoScript*.py
+geoScript1_Lenish*.py
+geoScript2_Anurag*.py
+
+# Keep the single clean runner script tracked
+!geocode_batch_runner.py
+
+# ---- Python local environment and cache ----
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# ---- IDE / OS files ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- Logs ----
+*.log
+logs/
